@@ -35,16 +35,16 @@ class SemanticCacheSystem:
     def print_summary(self):
         hits = sum(1 for e in self.log if e["result"] == "HIT")
         total = len(self.log)
-        print(f"\n--- Summary ---")
+        print(f"\nSummary")
         print(f"Total queries: {total}")
-        print(f"Cache hits: {hits} ({hits/total*100:.1f}%)")
+        print(f"Cache hits: {hits}")
         print(f"Cache misses: {total - hits}")
 
 
 if __name__ == "__main__":
     system = SemanticCacheSystem(threshold=0.85)
 
-    # quick manual smoke test
+    # quick manual test
     # system.answer("What's the capital of France?")
     # system.answer("What is France's capital city?")  # should hit
     # system.answer("How do I bake bread?")  # should miss
